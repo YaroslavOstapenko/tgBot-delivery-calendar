@@ -1,88 +1,49 @@
-# Telegram Liefertage Bot
+# 🤖 Telegram Delivery Calendar Bot
 
-Ein einfacher Telegram-Bot, mit dem Nutzer ihre Liefertage in einem interaktiven Kalender auswählen können.
+![Node](https://img.shields.io/badge/Node.js-v18+-green)
+![Library](https://img.shields.io/badge/Library-node--telegram--bot--api-blue)
+![Platform](https://img.shields.io/badge/Platform-Telegram-0088cc)
 
-## Funktionen
+A user-friendly Telegram bot that allows users to select and manage their delivery days through an interactive inline calendar.
 
-* Anzeige eines Monatskalenders im Inline-Keyboard
-* Auswahl mehrerer Tage (markiert mit ❗)
-* Abbrechen der Auswahl
-* Speicherung der ausgewählten Tage pro Nutzer (im Speicher, ohne Datenbank)
+---
 
-## Voraussetzungen
+## 🌟 Key Features
 
-* Node.js (v18+ empfohlen)
-* Ein Telegram-Bot-Token (vom [BotFather](https://t.me/botfather) erstellt)
-* npm oder yarn
+- **Interactive Calendar:** Visual monthly calendar displayed directly via Telegram Inline Keyboards.
+- **Multi-Day Selection:** Users can pick multiple dates (marked with ❗ for visual feedback).
+- **Session Management:** Stores selected days per user (In-memory storage).
+- **Action Logging:** Real-time console logging for tracking user interactions and selections.
+- **Localized UI:** Month names and interface elements provided in German.
 
-## Installation
+---
 
-1. Repository klonen:
+## 🛠 Tech Stack
 
-```bash
-git clone https://github.com/YaroslavOstapenko/tgBot-delivery-calendar.git
-cd telegram-liefertage-bot
-```
+| Component | Technology |
+| :--- | :--- |
+| **Runtime** | Node.js (v18+) |
+| **API Library** | `node-telegram-bot-api` |
+| **Configuration** | `dotenv` |
+| **Deployment** | Compatible with VPS / Heroku / Docker |
 
-2. Abhängigkeiten installieren:
+---
 
-```bash
-npm install
-```
+## 🎥 Video Demonstration
 
-3. `.env` Datei erstellen:
+See the bot in action! Click the link below to watch the demo:
 
-```
-TELEGRAM_BOT_TOKEN=DEIN_BOT_TOKEN_HIER
-```
+📺 **[Watch Demo on YouTube](https://youtu.be/5mV6M3ULiu8)**
 
-## Starten des Bots
+---
 
-```bash
-node bot.js
-```
+## 📡 Bot Commands & Usage
 
-## Nutzung
-
-* `/start` – Startet den Bot und zeigt die Menüoptionen.
-* **Liefertage auswählen** – Öffnet den Monatskalender als Inline-Keyboard.
-* Klick auf einen Tag – Markiert/entmarkiert den Tag.
-* **Abbrechen** – Bricht die Auswahl ab.
-
-## Code-Struktur
-
-* `index.js` – Hauptdatei des Bots
-* `userDays` – Speichert die ausgewählten Tage pro Nutzer (Map)
-* `buildCalendar(userId)` – Generiert das Inline-Keyboard für den aktuellen Monat
-* Callback-Query-Handler – Reagiert auf Klicks im Kalender
-
-## Logging
-
-Der Bot loggt alle Aktionen in die Konsole:
-
-* Benutzer startet den Bot
-* Nachrichten der Benutzer
-* Klicks auf Kalendertage
-* Abbruchaktionen
-
-Beispiel:
-
-```
-[2026-02-01T12:34:56.789Z] User 123456789 started the bot
-[2026-02-01T12:35:01.123Z] User 123456789 sent message: Liefertage auswählen
-[2026-02-01T12:35:05.456Z] User 123456789 clicked: day_5
-[2026-02-01T12:35:05.456Z] User 123456789 selected days: 5
-```
-
-## 🎥 Demonstration
-
-Hier können Sie ein Video der Anwendung in Aktion sehen:
-
-* [Telegram Liefertage Bot Demo](https://youtu.be/5mV6M3ULiu8)
-
-## Hinweise
-
-* Momentan werden die ausgewählten Tage nur im Speicher gehalten. Bei Neustart des Bots gehen die Daten verloren.
-* Die Monatsnamen werden auf Deutsch angezeigt.
+| Command | Action |
+| :--- | :--- |
+| `/start` | Initializes the bot and shows the main menu |
+| **Select Days** | Opens the interactive monthly calendar |
+| **Calendar Click** | Toggles a specific date (Select/Deselect) |
+| **Cancel** | Clears current interaction and closes the menu |
 
 ---
